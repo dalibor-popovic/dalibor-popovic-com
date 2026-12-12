@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="2600" viewBox="0 0 1000 2600">
+  <defs>
+    <path id="code" d="m-50-46-66 50 66 50M50-46l66 50-66 50M21-78l-42 156" fill="none" stroke="#164736" stroke-width="22" stroke-linejoin="round"/>
+    <g id="server">
+      <rect width="560" height="126" rx="26" fill="#164736"/>
+      <path stroke="#faf3dc" stroke-width="17" stroke-linecap="round" d="M60 40v45m35-45v45m35-45v45"/>
+      <circle cx="489" cy="64" r="31" fill="#c1542e"/>
+      <circle cx="409" cy="64" r="17" fill="#faf3dc"/>
+    </g>
+    <path id="rays" d="m852 149 17-92m32 129 59-67m-37 126 63-16M143 340l-76 24m106 29-54 66" fill="none" stroke="#b84c29" stroke-width="22" stroke-linecap="round"/>
+  </defs>
+  <g>
+    <use href="#rays"/>
+    <g transform="rotate(-4 500 260)">
+      <rect x="220" y="28" width="560" height="171" rx="32" fill="#b84c29"/>
+      <rect x="298" y="44" width="404" height="140" rx="36" fill="#faf3dc"/>
+      <use href="#code" transform="translate(500 113) scale(.72)"/>
+      <use href="#server" x="220" y="215"/>
+      <use href="#server" x="220" y="358"/>
+    </g>
+  </g>
+  <g transform="translate(0 520)">
+    <use href="#rays"/>
+    <g transform="rotate(-6 500 260)">
+      <rect x="202" y="42" width="574" height="404" rx="39" stroke="#164736" stroke-width="34" fill="#faf3dc"/>
+      <path fill="#164736" d="M199 70h578v63H199z"/>
+      <g fill="#d26d45">
+        <circle cx="256" cy="96" r="17"/><circle cx="311" cy="96" r="17"/><circle cx="366" cy="96" r="17"/>
+      </g>
+      <use href="#code" x="463" y="280"/>
+    </g>
+    <path d="m606 263 244 77-86 43 62 88-69 40-53-91-65 69Z" stroke="#faf3dc" stroke-width="11" fill="#b84c29"/>
+  </g>
+  <g transform="translate(0 1040)">
+    <use href="#rays"/>
+    <g transform="rotate(6 500 260)">
+      <path fill="#164736" d="M224 254q276 147 552 0v153c0 137-552 137-552 0z"/>
+      <path fill="#b84c29" d="M224 131q276 158 552 0v117q-276 156-552 0z"/>
+      <ellipse cx="500" cy="105" rx="276" ry="87" fill="#164736"/>
+      <ellipse cx="500" cy="106" rx="192" ry="45" fill="#faf3dc"/>
+      <ellipse cx="500" cy="325" rx="175" ry="127" fill="#faf3dc"/>
+      <use href="#code" x="500" y="325"/>
+    </g>
+  </g>
+  <g transform="translate(0 1560)">
+    <use href="#rays"/>
+    <path stroke="#164736" stroke-width="34" fill="none" d="M280 93 713 425M294 425 711 93M280 93h431L713 425H294Z"/>
+    <g fill="#b84c29">
+      <circle cx="280" cy="93" r="75"/><circle cx="711" cy="93" r="75"/>
+      <circle cx="294" cy="425" r="75"/><circle cx="713" cy="425" r="75"/>
+    </g>
+    <circle cx="500" cy="263" r="186" fill="#faf3dc" stroke="#164736" stroke-width="36"/>
+    <use href="#code" x="500" y="263"/>
+  </g>
+  <g transform="translate(0 2080)">
+    <circle cx="659" cy="150" r="137" fill="#b84c29"/>
+    <path fill="#faf3dc" stroke="#164736" stroke-width="38" d="M312 393c-179 0-178-237-23-250 32-149 257-170 309-13 57-20 120 22 127 75 127 25 103 188-16 188Z"/>
+    <use href="#code" x="484" y="225"/>
+    <path d="m384 455-19 36m113-36-19 36m113-36-19 36" stroke="#b84c29" stroke-width="34" stroke-linecap="round"/>
+  </g>
+</svg>

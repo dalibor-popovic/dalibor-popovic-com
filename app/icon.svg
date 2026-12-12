@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#faf7ed">
+  <g transform="translate(2 26) scale(.92) rotate(-8 17 19)">
+    <rect width="34" height="38" rx="6" fill="#0c3025"/>
+    <rect width="34" height="33" rx="6" fill="#164736"/>
+    <path fill-rule="evenodd" d="M8 5h9q10 0 10 11.5T17 28H8Zm6 5v13h3q4 0 4-6.5T17 10Z"/>
+  </g>
+  <g transform="translate(31 3) scale(.92) rotate(7 17 19)">
+    <rect width="34" height="38" rx="6" fill="#79341c"/>
+    <rect width="34" height="33" rx="6" fill="#b84c29"/>
+    <path fill-rule="evenodd" d="M8 5h10q9 0 9 8t-9 8h-4v7H8Zm6 5v6h4q3 0 3-3t-3-3Z"/>
+  </g>
+</svg>
