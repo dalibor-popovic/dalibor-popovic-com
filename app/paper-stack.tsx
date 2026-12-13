@@ -103,7 +103,7 @@ export default function PaperStack({ children }: { children: ReactNode }) {
       lastTime = time;
       const ease = motion.matches
         ? 1
-        : 1 - Math.exp(-elapsed / (drag ? 25 : 78));
+        : 1 - Math.exp(-elapsed / (drag ? 25 : 320));
       position =
         Math.abs(target - position) > 1.5
           ? target
