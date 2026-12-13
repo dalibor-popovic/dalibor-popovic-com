@@ -81,8 +81,6 @@ export default function PortfolioFrame({
   }, [menu]);
 
   function openMenu() {
-    // Stop any smooth anchor scroll before locking the viewport.
-    window.scrollTo({ top: window.scrollY, behavior: 'instant' });
     // Pivot at the visible corner, even halfway through the long sticker track.
     page.current!.style.transformOrigin = `0 ${window.scrollY}px`;
     destination.current = 'toggle';

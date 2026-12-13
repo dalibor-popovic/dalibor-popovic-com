@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import * as motion from 'motion/react-client';
 import PortfolioFrame from './portfolio-frame';
 import PaperStack from './paper-stack';
 import { sheets } from './sheets';
@@ -13,7 +12,7 @@ const preview = {
   url: '/portfolio.jpg',
   width: 1200,
   height: 630,
-  alt: `${site.name} - ${site.jobTitle}, with embroidered lettering above a mountain range`,
+  alt: `${site.name} - ${site.jobTitle}, with blue crochet lettering above a mountain range`,
 };
 
 export const metadata: Metadata = {
@@ -126,12 +125,7 @@ function MainContent() {
   return (
     <main>
       <PaperStack>
-        <motion.div
-          className='intro'
-          initial={{ opacity: 0.9, y: 9 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: 'easeOut' }}
-        >
+        <div className='intro'>
           <h1 className='label'>
             <span className='sr-only'>{site.name} - </span>
             {site.jobTitle}
@@ -177,7 +171,7 @@ function MainContent() {
             </a>
             <GitHubLink />
           </div>
-        </motion.div>
+        </div>
       </PaperStack>
 
       <section
@@ -191,14 +185,7 @@ function MainContent() {
           Selected work<span>.</span>
         </h2>
         {projects.map((project, index) => (
-          <motion.details
-            key={project.name}
-            name='projects'
-            initial={{ y: 12 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35, ease: 'easeOut' }}
-          >
+          <details key={project.name} name='projects'>
             <summary>
               <h3>
                 <span className='keycap' aria-hidden='true'>
@@ -217,7 +204,7 @@ function MainContent() {
                 </a>
               )}
             </div>
-          </motion.details>
+          </details>
         ))}
       </section>
 

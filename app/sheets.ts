@@ -1,69 +1,49 @@
 export const sheets = [
-  { title: 'Full Stack', tools: [], stock: '#fff6dc' },
-  {
-    title: 'Backend',
-    tools: ['C# / .NET', 'Node.js', 'NestJS'],
-    stock: '#f8dfc5',
-  },
-  {
-    title: 'Frontend',
-    tools: ['React', 'Vue.js', 'Angular'],
-    stock: '#dce7d6',
-  },
-  {
-    title: 'Databases',
-    tools: ['SQL Server', 'PostgreSQL', 'SQLite'],
-    stock: '#f6e7be',
-  },
-  {
-    title: 'BaaS',
-    tools: ['Convex', 'Firebase', 'Supabase'],
-    stock: '#d9e6de',
-  },
-  { title: 'Cloud', tools: ['Azure', 'Cloudflare'], stock: '#fff1ce' },
+  { title: 'Full Stack', tools: [] },
+  { title: 'Backend', tools: ['C# / .NET', 'Node.js', 'NestJS'] },
+  { title: 'Frontend', tools: ['React', 'Vue.js', 'Angular'] },
+  { title: 'Databases', tools: ['SQL Server', 'PostgreSQL', 'SQLite'] },
+  { title: 'BaaS', tools: ['Convex', 'Firebase', 'Supabase'] },
+  { title: 'Cloud', tools: ['Azure', 'Cloudflare'] },
 ];
 
 export type Artwork = { mountain: HTMLImageElement; icons: HTMLImageElement };
 
-// Fit individual woodblock letters to the print area, including their ink overhang.
+// Scale the whole word so the tilted letters keep their natural proportions.
 function headline(
   ctx: CanvasRenderingContext2D,
   text: string,
-  top: number,
-  height: number,
+  centerY: number,
+  maxHeight: number,
 ) {
-  const advance = 1020 / text.length;
-  [...text].forEach((letter, i) => {
-    const m = ctx.measureText(letter);
+  const letters = [...text];
+  const widths = letters.map((letter) => ctx.measureText(letter).width);
+  const width = widths.reduce((total, w) => total + w);
+  const height = ctx.measureText('H').actualBoundingBoxAscent;
+  const scale = Math.min(1000 / width, maxHeight / height);
+  ctx.save();
+  ctx.translate(600 - (width * scale) / 2, centerY);
+  ctx.scale(scale, scale);
+  letters.forEach((letter, i) => {
     ctx.save();
-    ctx.translate(90 + advance * (i + 0.5), top + height / 2);
+    ctx.translate(widths[i] / 2, 0);
     ctx.rotate([-0.036, 0.021, -0.019, 0.032, -0.012][i % 5]);
-    ctx.scale(
-      (advance - 15) / (m.actualBoundingBoxRight + m.actualBoundingBoxLeft),
-      height / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent),
-    );
-    ctx.fillText(
-      letter,
-      (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2,
-      (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2,
-    );
+    ctx.fillText(letter, -widths[i] / 2, height / 2);
     ctx.restore();
+    ctx.translate(widths[i], 0);
   });
+  ctx.restore();
 }
 
-function seam(ctx: CanvasRenderingContext2D) {
+function brick(ctx: CanvasRenderingContext2D, y: number, color: string) {
   ctx.save();
-  ctx.lineCap = 'round';
-  ctx.setLineDash([20, 16]);
-  const outline = new Path2D();
-  outline.roundRect(36, 36, 1128, 1368, 58);
-  ctx.lineWidth = 10;
-  ctx.strokeStyle = '#48260942';
-  ctx.stroke(outline);
-  ctx.translate(0, -3);
-  ctx.lineWidth = 7;
-  ctx.strokeStyle = '#fffdf2';
-  ctx.stroke(outline);
+  ctx.translate(172, y);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(-36, -37, 26, 20, 4);
+  ctx.roundRect(10, -37, 26, 20, 4);
+  ctx.roundRect(-49, -22, 98, 57, 7);
+  ctx.fill();
   ctx.restore();
 }
 
@@ -75,47 +55,53 @@ export function printSheet(index: number, { mountain, icons }: Artwork) {
   const style = getComputedStyle(document.body);
   const sans = style.getPropertyValue('--font-geist-sans');
   const mono = style.getPropertyValue('--font-geist-mono');
-  const { title, tools, stock } = sheets[index];
-  const pine = style.getPropertyValue('--pine').trim();
-  const rust = style.getPropertyValue('--rust').trim();
-  ctx.fillStyle = stock;
+  const { title, tools } = sheets[index];
+  const ink = style.getPropertyValue('--ink').trim();
+  const blue = style.getPropertyValue('--blue').trim();
+  const red = style.getPropertyValue('--red').trim();
+  const yellow = style.getPropertyValue('--yellow').trim();
+  ctx.fillStyle = style.getPropertyValue('--paper').trim();
   ctx.fillRect(0, 0, 1200, 1440);
-  ctx.fillStyle = index % 2 ? rust : pine;
+  ctx.fillStyle = index % 2 ? red : blue;
   ctx.font = `900 300px ${sans}`;
+  ctx.letterSpacing = '-4px';
   if (!index) {
-    headline(ctx, 'FULL', 93, 318);
-    ctx.fillStyle = rust;
+    headline(ctx, 'FULL', 255, 280);
+    ctx.fillStyle = yellow;
     ctx.beginPath();
-    ctx.arc(745, 656, 208, 0, Math.PI * 2);
+    ctx.arc(745, 641, 208, 0, Math.PI * 2);
     ctx.fill();
-    ctx.drawImage(mountain, 86, 541, 1028, 421);
-    headline(ctx, 'STACK', 990, 268);
+    ctx.drawImage(mountain, 108, 500, 984, 435);
+    ctx.fillStyle = red;
+    headline(ctx, 'STACK', 1082, 194);
   } else {
-    headline(ctx, title.toUpperCase(), 105, 250);
-    ctx.drawImage(icons, 0, 520 * (index - 1), 1000, 520, 208, 380, 784, 408);
-    ctx.font = `800 110px ${sans}`;
-    ctx.letterSpacing = '-5px';
+    headline(ctx, title.toUpperCase(), 219, 174);
+    ctx.drawImage(icons, 0, 520 * (index - 1), 1000, 520, 200, 355, 800, 416);
+    ctx.font = `680 110px ${sans}`;
+    ctx.fillStyle = ink;
+    const colors = [blue, yellow, red];
     tools.forEach((tool, i) => {
-      const y = (tools.length === 2 ? 1010 : 940) + 148 * i;
-      ctx.fillStyle = rust;
-      ctx.fill(
-        new Path2D(
-          `M105 ${y - 46}l34 -8 -9 -35 32 22 23 -32 1 38 36 -4 -32 26 21 28 -38 -12 -13 34 -9 -38 -37 9 25 -24Z`,
-        ),
-      );
-      ctx.fillStyle = pine;
-      ctx.fillText(tool, 260, y, 800);
+      const y = 1055 + (i - (tools.length - 1) / 2) * 145;
+      brick(ctx, y - 39, colors[i]);
+      ctx.fillText(tool, 264, y, 810);
     });
   }
-  ctx.fillStyle = pine;
-  ctx.fillRect(96, 1292, 1008, 6);
-  ctx.font = `750 48px ${mono}`;
-  ctx.letterSpacing = '2px';
-  ctx.fillText(`0${index + 1} / 0${sheets.length}    TECH STACK`, 100, 1362);
-  ctx.fillStyle = rust;
+  ctx.strokeStyle = style.getPropertyValue('--line').trim();
+  ctx.lineWidth = 6;
+  ctx.setLineDash([18, 16]);
   ctx.beginPath();
-  ctx.arc(358, 1344, 16, 0, Math.PI * 2);
+  ctx.roundRect(36, 36, 1128, 1368, 58);
+  ctx.moveTo(108, 1260);
+  ctx.lineTo(1092, 1260);
+  ctx.stroke();
+  ctx.fillStyle = ink;
+  ctx.font = `600 52px ${mono}`;
+  ctx.letterSpacing = '2px';
+  ctx.fillText(`0${index + 1} / 0${sheets.length}`, 108, 1350);
+  ctx.fillText('TECH STACK', 440, 1350);
+  ctx.fillStyle = red;
+  ctx.beginPath();
+  ctx.arc(388, 1331, 15, 0, Math.PI * 2);
   ctx.fill();
-  seam(ctx);
   return paper;
 }

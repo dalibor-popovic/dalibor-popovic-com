@@ -14,7 +14,7 @@ export const projects = [
   {
     name: 'MustHave Upsell',
     category: 'Shopify app',
-    stack: 'Remix · React Router · Cloudflare Workers · D1',
+    stack: 'React Router · Cloudflare Workers · D1',
     description:
       'I built and published a Shopify app that lets merchants offer related products on product pages, in popups, after checkout and on the thank-you page.',
     url: 'https://apps.shopify.com/musthave-upsell',

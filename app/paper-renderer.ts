@@ -55,21 +55,18 @@ const fragmentShader = `
     float edgeDistance = length(max(corner, 0.)) - .07;
     if (edgeDistance > 0.) discard;
     vec3 color = texture2D(paper, printUV).rgb;
-    if (underneath) {
-      color = mix(vec3(1., .965, .863), color, smoothstep(0., 0.15, progress));
-    }
     if (gl_FrontFacing) {
       float shade = smoothstep(-.18 - hover * .06, -.025, distanceToFold);
       color *= 1. - .19 * shade + .21 * sin(angle);
       color += .07 * sin(angle);
     } else {
       float shade = smoothstep(1.57, 2.87, angle);
-      vec3 adhesive = mix(vec3(.58, .51, .4), vec3(1., .98, .87), shade);
+      vec3 adhesive = mix(vec3(.45, .5, .58), vec3(1.), shade);
       color = mix(adhesive, color, .095);
       color += .08 * smoothstep(.11, .28, distanceToFold);
     }
     color *= 1. - .17 * smoothstep(-.006, 0., edgeDistance);
-    float opacity = 1.;
+    float opacity = 1. - smoothstep(.57, .82, progress);
     if (underneath) {
       // Project the moving diagonal and straight edges onto the next print.
       vec2 p = mat2(0.9925, 0.122, -0.122, 0.9925) * world;
@@ -77,9 +74,9 @@ const fragmentShader = `
       vec2 direction = normalize(vec2(.65 + .14 * progress, -.76));
       float fold = dot(p, direction) - .63 + 1.54 * progress + .07 * hover;
       float shadow = 1. - smoothstep(-.025, .072 + .09 * progress, max(border, fold));
-      color *= 1. - .37 * shadow;
-    } else {
-      opacity = 1. - smoothstep(.57, .82, progress);
+      color *= 1. - .37 * shadow * opacity;
+      // Fade the incoming print over the fixed white sheet, not the colored dividers.
+      opacity = smoothstep(0., .15, progress);
     }
     float grain = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
     gl_FragColor = vec4(color + (grain - .5) * .092, opacity);

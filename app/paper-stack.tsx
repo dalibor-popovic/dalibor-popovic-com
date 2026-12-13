@@ -54,13 +54,12 @@ function scrollRange(track: HTMLElement) {
   return { start, step };
 }
 
-function scrollToSheet(
-  section: HTMLElement,
-  index: number,
-  behavior: ScrollBehavior,
-) {
+function scrollToSheet(section: HTMLElement, index: number) {
   const { start, step } = scrollRange(section);
-  window.scrollTo({ top: window.scrollY + start + index * step, behavior });
+  window.scrollTo({
+    top: window.scrollY + start + index * step,
+    behavior: 'instant',
+  });
 }
 
 export default function PaperStack({ children }: { children: ReactNode }) {
@@ -84,6 +83,10 @@ export default function PaperStack({ children }: { children: ReactNode }) {
     let lift = 0;
     let drag: { x: number; y: number; index: number; id: number } | undefined;
     let moved = false;
+    let wheelDirection = 0;
+    let wheelUntil = 0;
+    let touch: Touch | undefined;
+    let swiped = false;
     let lastTime = 0;
     let frame = 0;
     let settleTimer = 0;
@@ -142,6 +145,64 @@ export default function PaperStack({ children }: { children: ReactNode }) {
         update();
       }, 180);
       update();
+    }
+
+    function peel(direction: number) {
+      const { start, step } = scrollRange(section);
+      // Allow for fractional scroll positions at the two ends of the sticky stage.
+      if (start > 1 || -start > last * step + 1) return false;
+      const next = Math.round(-start / step) + direction;
+      if (next < 0 || next > last) return false;
+      scrollToSheet(section, next);
+      return true;
+    }
+
+    function onWheel(event: WheelEvent) {
+      if (
+        !event.cancelable ||
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        Math.abs(event.deltaY) <= Math.abs(event.deltaX) ||
+        drag ||
+        section.closest('[inert]')
+      )
+        return;
+
+      // Consume the whole momentum tail, even when this peel reaches the last sheet.
+      const direction = Math.sign(event.deltaY);
+      if (direction !== wheelDirection || event.timeStamp > wheelUntil) {
+        if (!peel(direction)) return;
+        wheelDirection = direction;
+      }
+      wheelUntil = event.timeStamp + 180;
+      event.preventDefault();
+    }
+
+    function startSwipe(event: TouchEvent) {
+      touch = event.touches.length === 1 ? event.touches[0] : undefined;
+      swiped = false;
+    }
+
+    function onSwipe(event: TouchEvent) {
+      if (!event.cancelable || event.defaultPrevented || event.touches.length > 1)
+        return;
+      if (touch) {
+        // Short swipes can reach touchend without a single touchmove.
+        const current = event.changedTouches[0];
+        const dx = touch.clientX - current.clientX;
+        const dy = touch.clientY - current.clientY;
+        if (Math.hypot(dx, dy) < 6) return;
+        touch = undefined;
+        if (Math.abs(dy) <= Math.abs(dx) || (drag && moved)) return;
+        swiped = peel(Math.sign(dy));
+        if (swiped && drag) {
+          drag = undefined;
+          moved = true;
+        }
+      }
+      if (swiped) event.preventDefault();
     }
 
     function startDrag(event: PointerEvent) {
@@ -203,7 +264,7 @@ export default function PaperStack({ children }: { children: ReactNode }) {
         const commit = Math.abs(delta) >= 0.3;
         target = index + (commit ? Math.sign(delta) : 0);
         offset = target;
-        scrollToSheet(section, target, 'instant');
+        scrollToSheet(section, target);
       }
       leave();
     }
@@ -235,6 +296,10 @@ export default function PaperStack({ children }: { children: ReactNode }) {
     stack.addEventListener('pointerup', endDrag, { signal });
     stack.addEventListener('pointercancel', endDrag, { signal });
     stack.addEventListener('click', suppressDragClick, { signal });
+    section.addEventListener('touchstart', startSwipe, { passive: true, signal });
+    section.addEventListener('touchmove', onSwipe, { passive: false, signal });
+    section.addEventListener('touchend', onSwipe, { passive: false, signal });
+    window.addEventListener('wheel', onWheel, { passive: false, signal });
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     motion.addEventListener('change', update);
@@ -251,10 +316,7 @@ export default function PaperStack({ children }: { children: ReactNode }) {
   }, []);
 
   function goTo(index: number) {
-    const reduce = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-    scrollToSheet(track.current!, index, reduce ? 'instant' : 'smooth');
+    scrollToSheet(track.current!, index);
   }
 
   return (
@@ -289,6 +351,7 @@ export default function PaperStack({ children }: { children: ReactNode }) {
               >
                 <span className='sheet base' />
                 <span className='sheet accent' />
+                <span className='sheet divider' />
                 <span className='sheet page-behind' />
                 <canvas
                   className='sheet still'
@@ -331,7 +394,7 @@ export default function PaperStack({ children }: { children: ReactNode }) {
                 />
                 <path
                   d='M9 7v4'
-                  stroke='var(--rust)'
+                  stroke='var(--red)'
                   strokeWidth='2.2'
                   strokeLinecap='round'
                 />
