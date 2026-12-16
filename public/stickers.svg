@@ -7,20 +7,15 @@
       <circle cx="489" cy="64" r="31" fill="#ffd629"/>
       <circle cx="409" cy="64" r="17" fill="#fff"/>
     </g>
-    <path id="rays" d="m852 149 17-92m32 129 59-67m-37 126 63-16M143 340l-76 24m106 29-54 66" fill="none" stroke="#d31520" stroke-width="22" stroke-linecap="round"/>
   </defs>
-  <g>
-    <use href="#rays"/>
-    <g transform="rotate(-4 500 260)">
-      <rect x="220" y="28" width="560" height="171" rx="32" fill="#d31520"/>
-      <rect x="298" y="44" width="404" height="140" rx="36" fill="#fff"/>
-      <use href="#code" transform="translate(500 113) scale(.72)"/>
-      <use href="#server" x="220" y="215"/>
-      <use href="#server" x="220" y="358"/>
-    </g>
+  <g transform="rotate(-4 500 260)">
+    <rect x="220" y="28" width="560" height="171" rx="32" fill="#d31520"/>
+    <rect x="298" y="44" width="404" height="140" rx="36" fill="#fff"/>
+    <use href="#code" transform="translate(500 113) scale(.72)"/>
+    <use href="#server" x="220" y="215"/>
+    <use href="#server" x="220" y="358"/>
   </g>
   <g transform="translate(0 520)">
-    <use href="#rays"/>
     <g transform="rotate(-6 500 260)">
       <rect x="202" y="42" width="574" height="404" rx="39" stroke="#0055bf" stroke-width="34" fill="#fff"/>
       <path fill="#0055bf" d="M199 70h578v63H199z"/>
@@ -32,7 +27,6 @@
     <path d="m606 263 244 77-86 43 62 88-69 40-53-91-65 69Z" stroke="#fff" stroke-width="11" fill="#d31520"/>
   </g>
   <g transform="translate(0 1040)">
-    <use href="#rays"/>
     <g transform="rotate(6 500 260)">
       <path fill="#0055bf" d="M224 254q276 147 552 0v153c0 137-552 137-552 0z"/>
       <path fill="#d31520" d="M224 131q276 158 552 0v117q-276 156-552 0z"/>
@@ -43,7 +37,6 @@
     </g>
   </g>
   <g transform="translate(0 1560)">
-    <use href="#rays"/>
     <path stroke="#0055bf" stroke-width="34" fill="none" d="M280 93 713 425M294 425 711 93M280 93h431L713 425H294Z"/>
     <g fill="#d31520">
       <circle cx="280" cy="93" r="75"/><circle cx="711" cy="93" r="75"/>
@@ -56,6 +49,5 @@
     <circle cx="659" cy="150" r="137" fill="#ffd629"/>
     <path fill="#fff" stroke="#0055bf" stroke-width="38" d="M312 393c-179 0-178-237-23-250 32-149 257-170 309-13 57-20 120 22 127 75 127 25 103 188-16 188Z"/>
     <use href="#code" x="484" y="225"/>
-    <path d="m384 455-19 36m113-36-19 36m113-36-19 36" stroke="#d31520" stroke-width="34" stroke-linecap="round"/>
   </g>
 </svg>

@@ -88,12 +88,12 @@ header {
 .logo:focus-visible { outline-offset: 1px; }
 h2 span { color: var(--red); margin-left: .025em; }
 
-nav, .actions, .social-link, .location, .controls, .scroll-hint, .progress, .footer-links, .footer-links a, .store, .email {
+nav, .actions, .social-link, .location, .controls, .scroll-hint, .progress, .footer-links, .footer-links a, .email {
   display: flex;
   align-items: center;
 }
 
-nav, .social-link, .footer-links, .store {
+nav, .social-link, .footer-links {
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -108,7 +108,7 @@ nav a { position: relative; display: flex; align-items: center; }
   background: var(--red);
 }
 
-.contact svg, .store svg { width: 17px; }
+.contact svg { width: 17px; }
 
 .hero-main {
   display: grid;
@@ -369,8 +369,10 @@ details[open] summary h3::after { content: "−" / ""; color: var(--red); }
 .section .mono, .category { font-size: 15px; color: var(--muted); }
 .project-body { padding: 0 0 36px var(--number-column); }
 .project-body p, article div p:not(.role) { color: var(--muted); font-size: 18px; max-width: 60ch; line-height: 1.6; text-wrap: pretty; }
-.project-body .mono { margin: 20px 0 6px; }
-.store { gap: 8px; margin-top: 24px; width: fit-content; }
+.project-body ul { display: flex; flex-wrap: wrap; gap: 12px 22px; margin: 20px 0 6px; }
+.project-body li { display: flex; align-items: center; gap: 7px; }
+.project-body li svg { color: var(--blue); }
+.store { display: block; width: fit-content; margin-top: 24px; border-radius: 6px; }
 article { grid-template-columns: 31% 1fr; align-items: baseline; padding-block: 44px; }
 .role { margin: 8px 0 20px; font-size: 20px; letter-spacing: -.035em; font-weight: 530; }
 footer, .menu-panel {
@@ -405,7 +407,8 @@ footer :focus-visible, .menu-panel :focus-visible { outline-color: var(--paper);
 .footer-links a:last-child svg { transform: rotate(180deg); }
 
 @media (hover: hover) {
-  header nav a:not(.contact):hover, .social-link:hover, .scroll-hint:hover, summary:hover h3, .store:hover { color: var(--red); }
+  header nav a:not(.contact):hover, .social-link:hover, .scroll-hint:hover, summary:hover h3 { color: var(--red); }
+  .store:hover { opacity: .85; }
   .email:hover, .footer-links a:hover { color: var(--yellow); }
   .progress button:hover::before { background: var(--red); }
   .keycap:not(:disabled):hover::after, summary:hover .keycap::after {
@@ -444,8 +447,6 @@ footer :focus-visible, .menu-panel :focus-visible { outline-color: var(--paper);
   .location, .drag-hint { display: none; }
   .label { font-size: 11px; }
   .summary { max-width: min(100%, 23em); font-size: 16px; }
-  .actions a { font-size: 14px; }
-  .keycap.primary { padding-inline: 18px; height: 45px; gap: 12px; }
   .rail { grid-template-columns: 1fr auto; min-height: 70px; }
   .scroll-hint { font-size: 10px; gap: 7px; }
   .scroll-hint svg { width: 15px; }
@@ -469,7 +470,6 @@ footer :focus-visible, .menu-panel :focus-visible { outline-color: var(--paper);
     .hero-main { padding-block: 8px 26px; gap: clamp(22px, 15svh - 64px, 36px); }
     .embroidery { font-size: clamp(44px, 8svh, 62px); }
     .summary { font-size: clamp(13px, 2.1svh, 16px); }
-    .actions { margin-top: 12px; }
     .papers { width: clamp(148px, min(60vw, 26svh), 204px); }
   }
 }
@@ -495,6 +495,7 @@ footer :focus-visible, .menu-panel :focus-visible { outline-color: var(--paper);
 }
 
 @media (max-width: 760px) {
+  .actions { display: none; }
   h2 { font-size: clamp(38px, 12vw, 54px); }
   .footer-links { margin-top: min(44vw, 210px); padding-top: 14px; }
   .footer-links::before { width: min(100%, 420px); }

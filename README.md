@@ -9,10 +9,12 @@ For future changes, use the [portfolio development skill](./.github/skills/portf
 ## Content and animation
 
 - [app/page.tsx](./app/page.tsx) renders the introduction, projects, experience and contact links. Edit shared profile and project data in [app/site.ts](./app/site.ts).
+- Selected work pairs each technology name with an icon from `technologyIcons` in [app/page.tsx](./app/page.tsx). MustHave Upsell links to its listing through the [Shopify App Store badge](./public/badge-shopify-app-store-dark.svg).
 - [app/portfolio-frame.tsx](./app/portfolio-frame.tsx) uses Motion for the navigation and mobile page tilt. Escape, the close button, or tapping the tilted page dismisses the menu without changing sections.
 - The page uses a white background, a solid blue mobile menu and footer, and blue, yellow and red accents. [app/globals.css](./app/globals.css) defines the palette used by the page and the sticker prints.
 - The **DP** home link, **Get in touch** and **View work** links, sticker arrows, and project numbers share a mechanical keycap style. The [favicon](./app/icon.svg) echoes the blue D and red P keys. The contact key and project numbers stay pressed while active.
 - The hero name uses two transparent crochet images, [Dalibor](./public/dalibor.webp) and [Popovic](./public/popovic.webp), with alternating letter tilts, yellow dots over the i's and a red period. The heading also contains the name as text for screen readers.
+- At 760px and below, the hero hides **View work** and **GitHub**. Work remains in the menu and GitHub in the footer.
 - [app/sheets.ts](./app/sheets.ts) prints the [mountain cover](./public/summit.webp) followed by white technology notes with colorful brick markers. Each group uses a 1000 × 520 row of [stickers.svg](./public/stickers.svg) in sheet order.
 - [app/paper-stack.tsx](./app/paper-stack.tsx) connects scrolling and the sheet controls to the [Three.js renderer](./app/paper-renderer.ts). With reduced motion enabled, sheets change without curling. Browsers without WebGL 2 use the flat canvas artwork.
 

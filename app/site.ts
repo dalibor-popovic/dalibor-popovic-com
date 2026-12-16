@@ -14,7 +14,7 @@ export const projects = [
   {
     name: 'MustHave Upsell',
     category: 'Shopify app',
-    stack: 'React Router · Cloudflare Workers · D1',
+    stack: ['React Router', 'Cloudflare Workers', 'D1'] as const,
     description:
       'I built and published a Shopify app that lets merchants offer related products on product pages, in popups, after checkout and on the thank-you page.',
     url: 'https://apps.shopify.com/musthave-upsell',
@@ -22,21 +22,21 @@ export const projects = [
   {
     name: 'Aviation Classroom Booking',
     category: 'Booking platform',
-    stack: 'Next.js · React · NestJS · Node.js · PostgreSQL',
+    stack: ['Next.js', 'NestJS', 'PostgreSQL'] as const,
     description:
       'I built a scheduling platform for an Austrian aviation company. Staff and clients use it to book classrooms for pilot training sessions.',
   },
   {
     name: 'Help Desk CRM',
     category: 'Shopify app',
-    stack: 'React · TypeScript · C# · .NET · Azure',
+    stack: ['React', 'TypeScript', 'C#', '.NET', 'Azure'] as const,
     description:
       'At Sirius Solutions, I develop and maintain the customer support interface for a Shopify help desk app.',
   },
   {
     name: 'EV Charges',
     category: 'Electric mobility',
-    stack: 'React · TypeScript',
+    stack: ['React', 'TypeScript', 'Azure'] as const,
     description:
       'I built reporting and advertising tools for an EV charging and navigation platform, including interfaces for managing real-time data.',
   },

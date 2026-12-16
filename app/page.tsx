@@ -1,5 +1,17 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import {
+  SiCloudflareworkers,
+  SiDotnet,
+  SiNestjs,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPostgresql,
+  SiReact,
+  SiReactrouter,
+  SiTypescript,
+} from 'react-icons/si';
+import { TbBrandAzure, TbBrandCSharp, TbDatabase } from 'react-icons/tb';
 import PortfolioFrame from './portfolio-frame';
 import PaperStack from './paper-stack';
 import { sheets } from './sheets';
@@ -7,6 +19,20 @@ import { projects, site } from './site';
 
 const { github, linkedin, email } = site;
 const newTab = { target: '_blank', rel: 'noopener noreferrer' };
+const technologyIcons = {
+  'React Router': SiReactrouter,
+  'Cloudflare Workers': SiCloudflareworkers,
+  D1: TbDatabase,
+  'Next.js': SiNextdotjs,
+  React: SiReact,
+  NestJS: SiNestjs,
+  'Node.js': SiNodedotjs,
+  PostgreSQL: SiPostgresql,
+  TypeScript: SiTypescript,
+  'C#': TbBrandCSharp,
+  '.NET': SiDotnet,
+  Azure: TbBrandAzure,
+};
 const title = `${site.name} - ${site.jobTitle} in Belgrade`;
 const preview = {
   url: '/portfolio.jpg',
@@ -149,7 +175,7 @@ function MainContent() {
             />
           </div>
           <p className='summary'>
-            I build web applications and e&#8209;commerce products, from the
+            I build web applications <br/> from the
             database to the interface.
           </p>
           <div className='actions'>
@@ -197,10 +223,26 @@ function MainContent() {
             </summary>
             <div className='project-body'>
               <p>{project.description}</p>
-              <p className='mono'>{project.stack}</p>
+              <ul className='mono' aria-label='Technologies'>
+                {project.stack.map((technology) => {
+                  const Icon = technologyIcons[technology];
+                  return (
+                    <li key={technology}>
+                      <Icon aria-hidden='true' size={20} />
+                      {technology}
+                    </li>
+                  );
+                })}
+              </ul>
               {project.url && (
                 <a className='store' href={project.url} {...newTab}>
-                  Shopify App Store <Arrow />
+                  <Image
+                    src='/badge-shopify-app-store-dark.svg'
+                    width={166}
+                    height={44}
+                    alt={`${project.name} on the Shopify App Store`}
+                    unoptimized
+                  />
                 </a>
               )}
             </div>
